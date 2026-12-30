@@ -21,6 +21,11 @@
 @font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(fonts/rubik-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 @font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(fonts/rubik-latin-ext-800-normal.woff2);unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1E9F}
 
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/schwa400.woff2);unicode-range:U+0259,U+018F}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/schwa500.woff2);unicode-range:U+0259,U+018F}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/schwa700.woff2);unicode-range:U+0259,U+018F}
+@font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(fonts/schwa800.woff2);unicode-range:U+0259,U+018F}
+
 @font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/c600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 @font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/c600x.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1E9F}
 :root{--sea:#073b46;--deep:#04272f;--stone:#f4efe4;--ink:#0a2a31;--sun:#ffb21c;--red:#e2354b;--ok:#1fa866}
@@ -372,7 +377,7 @@ async function ranks(){
   const top=rows.slice(0,50),mine=rows.findIndex(r=>r.id===uid);if(mine>=50)top.push(rows[mine]);
   let ps={};if(top.length&&user)try{ps=await user.profiles(top.map(r=>r.id))}catch{}
   if(me!==seq)return;
-  $('rank').replaceChildren(...top.map(r=>{const li=el('li',null,r.id===uid?'me':'');li.append(el('b',String(rows.indexOf(r)+1)),el('span',(ps[r.id]?.name||'Oyunçu')+(r.id===uid?' (sən)':'')),el('b',r.n+' xal'));return li}));
+  $('rank').replaceChildren(...top.map(r=>{const li=el('li',null,r.id===uid?'me':'');li.append(el('b',String(rows.indexOf(r)+1)),(()=>{const n=ps[r.id]?.name||'Oyunçu',s=el('span',n+(r.id===uid?' (sən)':''));if(window.bqAv)s.prepend(window.bqAv(r.id,n));return s})(),el('b',r.n+' xal'));return li}));
 }
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=rate);
 $('rback').onclick=()=>{if(from==='end'&&S.log){S.view='end';result()}else start()};
