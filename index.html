@@ -441,9 +441,10 @@ const fit=()=>{const w=H.getBoundingClientRect().width;if(w&&key!==Math.round(w)
 measure();document.fonts?.ready.then(measure);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)});
 new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.body,{attributes:true,attributeFilter:['data-v']});
 if(still)return;let k=-1;
+/* parıltı vaxta görə hesablanır, ona görə sürüşdürəndə donmur */
 const run=new Map;let si=0;const pos=u=>u<.4167?100-u*96:u<.5833?60-(u-.4167)*120:40-(u-.5833)*96;
-const shine=()=>{const n=performance.now();for(const[i,t]of run){const u=(n-t)/6000;if(u>=1){run.delete(i);L[i].classList.remove('sh');L[i].style.backgroundPosition='';G[i].classList.remove('on')}else if(!window.snow?.busy())L[i].style.backgroundPosition=pos(u)+'% 0,0 0'}if(!run.size){clearInterval(si);si=0}};
-const step=()=>{if(document.hidden||!H.offsetParent||H.getBoundingClientRect().bottom<0||window.snow?.busy())return;k=(k+1)%L.length;L[k].style.backgroundPosition='100% 0,0 0';L[k].classList.add('sh');run.set(k,performance.now());si||=setInterval(shine,50);G[k].classList.add('on');for(const d of[500,1200,1900])setTimeout(fall,d,k)};setTimeout(()=>{step();setInterval(step,2500)},900)})();
+const shine=()=>{const n=performance.now(),see=H.getBoundingClientRect().bottom>0;for(const[i,t]of run){const u=(n-t)/6000;if(u>=1){run.delete(i);L[i].classList.remove('sh');L[i].style.backgroundPosition='';G[i].classList.remove('on')}else if(see)L[i].style.backgroundPosition=pos(u)+'% 0,0 0'}if(!run.size){clearInterval(si);si=0}};
+const step=()=>{if(document.hidden||!H.offsetParent||H.getBoundingClientRect().bottom<0)return;k=(k+1)%L.length;L[k].style.backgroundPosition='100% 0,0 0';L[k].classList.add('sh');run.set(k,performance.now());si||=setInterval(shine,60);G[k].classList.add('on');for(const d of[500,1200,1900])setTimeout(fall,d,k)};setTimeout(()=>{step();setInterval(step,2500)},900)})();
 </script>
 <script>
 /* musiqi: bu oyun üçün yazılmış yeni il melodiyası, rast ruhunda, 6/8. Qutu zəngləri, yumşaq sim və isti fon; hamısı brauzerdə səslənir */
