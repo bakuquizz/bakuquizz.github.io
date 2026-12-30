@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Baku Quizz</title>
-<meta name="description" content="Öz şəhərini nə qədər yaxşı tanıyırsan? Bakının 111 yeri, 7 variant, vaxt gedir!">
+<meta name="description" content="Öz şəhərini nə qədər yaxşı tanıyırsan? Bakının 141 yeri, 7 variant, vaxt gedir!">
 <meta property="og:title" content="Baku Quizz ❄️">
 <meta property="og:description" content="Öz şəhərini nə qədər yaxşı tanıyırsan? Özünü yoxla 😎">
 <meta property="og:url" content="https://bakuquizz.github.io/">
@@ -282,8 +282,8 @@ document.fonts?.ready.then(caps);size();wake();
 <script>
 {
 const $=i=>document.getElementById(i),P=window.PLACES,by=Object.fromEntries(P.map(p=>[p.id,p]));
-const CATS={all:'Hamısı',xmas:'Bayram Ekstra ❄️',park:'Parklar',street:'Küçələr',land:'Məşhur yerlər',culture:'Mədəniyyət və istirahət'};
-const ASK={park:'Bu hansı parkdır?',street:'Bu hansı küçədir?',land:'Bu hansı yerdir?',culture:'Bu hansı binadır?',xmas:'Bu hansı yerdir?'};
+const CATS={all:'Hamısı',xmas:'Bayram Ekstra ❄️',park:'Parklar',street:'Küçələr',land:'Məşhur yerlər',culture:'Mədəniyyət və istirahət',mon:'Abidələr'};
+const ASK={park:'Bu hansı parkdır?',street:'Bu hansı küçədir?',land:'Bu hansı yerdir?',culture:'Bu hansı binadır?',xmas:'Bu hansı yerdir?',mon:'Bu kimin abidəsidir?'};
 const SEC=30,HINTS=3;
 const img=p=>`img/q${String(p.id).padStart(2,'0')}.jpg`;
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -349,7 +349,7 @@ function result(){
   show();const ok=S.log.filter(([i,o])=>by[i].a===o),r=ok.length/S.log.length;
   $('verdict').textContent=r>.85?'Əsl bakılı!':r>.6?'Şəhəri yaxşı tanıyırsan':r>.3?'Pis deyil, gəzməyə davam':'Bakını kəşf etmək vaxtıdır';
   $('total').textContent=S.score;$('sum').textContent=`${S.log.length} tapşırıqdan ${ok.length} düzgün cavab.${S.rec?' Yeni rekord!':''}`;
-  $('rows').replaceChildren(...['park','street','land','culture','xmas'].flatMap(c=>{const a=S.log.filter(([i])=>by[i].c===c);if(!a.length)return[];
+  $('rows').replaceChildren(...['park','street','land','culture','mon','xmas'].flatMap(c=>{const a=S.log.filter(([i])=>by[i].c===c);if(!a.length)return[];
     const g=a.filter(([i,o])=>by[i].a===o).length,d=el('div'),bar=el('i'),f=el('b');f.style.width=g/a.length*100+'%';bar.append(f);d.style.gridTemplateColumns='1fr auto';bar.style.gridColumn='1/3';d.append(el('span',CATS[c]),el('span',`${g} / ${a.length}`),bar);return[d]}));
   const m=S.log.filter(([i,o])=>by[i].a!==o);$('missbox').hidden=!m.length;
   $('miss').replaceChildren(...m.map(([i,o])=>{const li=el('li'),im=el('img');im.src=img(by[i]);im.alt='';im.loading='lazy';li.append(im,el('b',by[i].a),el('s',o||'vaxt bitdi'));return li}));
