@@ -84,6 +84,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0;margin-bottom:8px;f
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
 @media(min-width:900px){#start{grid-template:1fr/1.2fr 1fr}#start .in{align-self:center;padding:40px}}
 #start .hero{position:relative;overflow:hidden}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}.hv.on{opacity:1}
 legend small{font-weight:400;font-size:14px;opacity:.8}
 #cats{gap:16px 10px;padding-top:6px}#cats button{position:relative}
 #cats svg{position:absolute;left:0;top:-13px;pointer-events:none;overflow:visible;transform-origin:50% 14px}
@@ -99,7 +100,7 @@ legend small{font-weight:400;font-size:14px;opacity:.8}
 @keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 </style>
 <section id="start">
-  <div class="hero" role="img" aria-label="Gecə Bakısı, işıqlanan Alov qüllələri"><div class="hang" id="hang" aria-hidden="true"></div></div>
+  <div class="hero" role="img" aria-label="Gecə Bakısı, işıqlanan Alov qüllələri"><video class="hv" id="hv" src="img/hero.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video><div class="hang" id="hang" aria-hidden="true"></div></div>
   <div class="in">
     <button class="mus" aria-label="Musiqi" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.6 2H4.4ZM10 21.4h4M12 5V3"/><path class="off" d="M4 4 20 21"/></svg></button>
     <h1 class="flag" aria-label="Baku Quizz"><span class="glow" aria-hidden="true"><i class="b">B</i><i class="r">a</i><i class="g">k</i><i class="b">u</i> <i class="r">Q</i><i class="g">u</i><i class="b">i</i><i class="r">z</i><i class="g">z</i></span><span class="top" aria-hidden="true"><i class="b">B</i><i class="r">a</i><i class="g">k</i><i class="b">u</i> <i class="r">Q</i><i class="g">u</i><i class="b">i</i><i class="r">z</i><i class="g">z</i></span></h1>
@@ -190,7 +191,7 @@ legend small{font-weight:400;font-size:14px;opacity:.8}
 <svg id="lights" aria-hidden="true"></svg><canvas id="flakes" aria-hidden="true"></canvas>
 <dialog id="credits" aria-label="Şəkillərin müəllifləri">
   <div class="top"><h2>Şəkillər</h2><button class="ghost">Bağla</button></div>
-  <p>Oyundakı bütün şəkillər Wikimedia Commons-dandır. Baş səhifədəki şəkil: © Feng Wei Photography. Şəkillər kəsilib, lövhə və reklamların üstü örtülüb. Dəyişdirilmiş CC BY-SA şəkilləri eyni lisenziya ilə yayılır.</p>
+  <p>Oyundakı bütün şəkillər Wikimedia Commons-dandır. Baş səhifədəki video və şəkil: Zulfugar Karimov, Pexels. Şəkillər kəsilib, lövhə və reklamların üstü örtülüb. Dəyişdirilmiş CC BY-SA şəkilləri eyni lisenziya ilə yayılır.</p>
   <ol id="crlist"></ol>
 </dialog>
 
@@ -481,5 +482,12 @@ document.addEventListener('visibilitychange',()=>{if(!r||!on)return;document.hid
 </script>
 
 
+<script>
+/* baş səhifədəki video: səssiz, dövrə ilə; açılmasa, yerində şəkil qalır */
+(()=>{const v=document.getElementById('hv');v.muted=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData){v.remove();return}
+const go=()=>{if(document.hidden||document.body.dataset.v!=='start')v.pause();else v.play().catch(()=>{})};
+v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('error',()=>v.remove());
+new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['data-v']});document.addEventListener('visibilitychange',go);addEventListener('pointerdown',go);go()})();
+</script>
 </body>
 </html>
