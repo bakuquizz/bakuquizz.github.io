@@ -23,7 +23,7 @@ const askName=async()=>LS.get('bq-ad')||openName();
 let names={},subs=[];
 const push=async()=>{try{const me=LS.get('bq-id'),docs=(await rpc('top_scores')).map(v=>{const id=v.id===me?'me':v.id;names[id]=String(v.name);vers[id]=v.av|0;return{id,data:()=>({d:v.d,w:v.w,ds:v.ds,ws:v.ws})}});subs.forEach(f=>f[0]({docs}))}catch{subs.forEach(f=>f[1]())}};
 const db={collection:()=>({onSnapshot(ok,no){subs.push([ok,no]);push();setInterval(()=>{if(!document.hidden&&document.body.dataset.v==='rate')push()},60000)}}),
- doc:()=>({get:async()=>({exists:false}),async set(o){LS.set('bq-id',await rpc('submit_score',{p_secret:secret(),p_name:await askName(),p_log:Object.entries(o.week).map(([i,g])=>[+i,g])}));try{await sendPic()}catch{}push()}})};
+ doc:()=>({get:async()=>({exists:false}),async set(o){LS.set('bq-id',await rpc('submit_score',{p_secret:secret(),p_name:await askName(),p_log:window.bqLog}));try{await sendPic()}catch{}push()}})};
 const bt=document.createElement('button');bt.id='adb';bt.className='ghost';const lab=()=>bt.replaceChildren(window.bqAv('me',LS.get('bq-ad')),LS.get('bq-ad')?LS.get('bq-ad')+' (dəyiş)':'Ad və şəkil seç');bt.onclick=async()=>{const o=LS.get('bq-ad'),n=await openName();lab();try{if(n!==o)await rpc('rename_player',{p_secret:secret(),p_name:n});await sendPic()}catch{}push()};
 addEventListener('DOMContentLoaded',()=>{lab();document.getElementById('rmsg').before(bt);new MutationObserver(loadAv).observe(document.getElementById('rank'),{childList:true});document.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{lab();push()}))});
 window.claude={use:async n=>n==='db'?db:{id:async()=>'me',profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:names[i]}]))}}})();

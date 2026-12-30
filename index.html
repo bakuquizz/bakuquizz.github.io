@@ -183,7 +183,7 @@ legend small{font-weight:400;font-size:14px;opacity:.8}
   <div class="chips" id="per"></div>
   <p id="rmsg" aria-live="polite"></p>
   <ol id="rank"></ol>
-  <p>Hər şəkil üçün gün və həftə ərzindəki ən yaxşı nəticən sayılır. Həftə bazar ertəsi, Bakı vaxtı ilə yenilənir.</p>
+  <p>Ən yaxşı bir oyunun xalı sayılır, oyunlar üst-üstə toplanmır. Günlük reytinq hər gecə 00:00-da, həftəlik reytinq bazar ertəsi 00:00-da sıfırdan başlayır (Bakı vaxtı).</p>
 </section>
 
 <dialog id="zoom" aria-label="Böyük şəkil"><button class="ghost">Bağla</button><img alt="Tapılmalı yerin böyük şəkli"></dialog>
@@ -363,10 +363,8 @@ function submit(log){
   log=log.map(([i,,g])=>[i,g]);if(!log.length)return;saved('Xal reytinqə yazılır…');const k=key();
   chain=chain.then(async()=>{await link;if(!db||!uid)return saved('Nəticə bu telefonda saxlanıldı.');
     try{const ref=db.doc('scores/'+uid),s=await ref.get();if(!s.exists&&s.metadata?.fromCache)throw 0;
-      const o=s.exists?s.data():{},day=o.d===k.day?{...o.day}:{},week=o.w===k.week?{...o.week}:{};
-      for(const[i,g]of log){day[i]=Math.max(day[i]||0,g);week[i]=Math.max(week[i]||0,g)}
-      const sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
-      await ref.set({d:k.day,w:k.week,day,week,ds:sum(day),ws:sum(week)});saved('Xalın reytinqə yazıldı.');
+      const o=s.exists?s.data():{},sum=log.reduce((a,x)=>a+x[1],0);window.bqLog=log;
+      await ref.set({d:k.day,w:k.week,ds:Math.max(o.d===k.day?num(o.ds):0,sum),ws:Math.max(o.w===k.week?num(o.ws):0,sum)});saved('Xalın reytinqə yazıldı.');
     }catch{saved('Xal reytinqə yazılmadı, internetini yoxla.')}});
 }
 function rate(){if(S.view!=='rate'){from=S.view;S.view='rate'}show();ranks()}
